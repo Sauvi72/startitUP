@@ -183,7 +183,18 @@ export function createApp({
     res.set("Cache-Control", "no-store");
     if (req.method !== "GET" && req.get("origin")) {
       try {
-        if (new URL(req.get("origin")).host !== req.get("host"))
+        const originHost = new URL(req.get("origin")).host;
+        const forwardedHost = (req.get("x-forwarded-host") || "")
+          .split(",")[0]
+          .trim();
+        const extraHosts = (process.env.ALLOWED_ORIGINS || "")
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean);
+        const allowed = new Set(
+          [req.get("host"), forwardedHost, ...extraHosts].filter(Boolean),
+        );
+        if (!allowed.has(originHost))
           return res
             .status(403)
             .json({ error: "Cross-origin requests are not allowed." });
