@@ -613,7 +613,10 @@ if (
   ) {
     if (!existsSync(resolve(root, "dist/index.html")))
       throw new Error("Run npm run build first.");
-    app.use(mount, express.static(resolve(root, "dist"), { index: false }));
+    app.use(
+      mount,
+      express.static(resolve(root, "dist"), { index: false, redirect: false }),
+    );
     app.get(base ? [base, `${base}/{*path}`] : "/{*path}", (_, res) => {
       res.set("Cache-Control", "no-store");
       res.sendFile(resolve(root, "dist/index.html"));
