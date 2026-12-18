@@ -1,0 +1,8 @@
+node_modules/
+dist/
+data/
+work/
+test-results/
+playwright-report/
+.env
+public/downloads/*.zip

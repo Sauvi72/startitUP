@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "StartitUP Capture",
+  "version": "1.0.0",
+  "description": "Capture your product screens and click positions for a StartitUP interactive demo.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Capture with StartitUP"
+  }
+}
