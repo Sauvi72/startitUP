@@ -351,17 +351,7 @@ function App() {
             <Dashboard notify={notify} user={user} />
           )}
           <footer className="app-footer">
-            <span>
-              Built for your next “aha” moment.{" "}
-              <a
-                className="source-link"
-                href={withBase("/api/download/source")}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Project source <Download size={11} />
-              </a>
-            </span>
+            <span>Interactive product demos, made simple.</span>
             <Logo small />
           </footer>
         </main>
@@ -499,15 +489,6 @@ function Welcome({ setUser, notify }: any) {
     <div className="welcome">
       <div className="welcome-top">
         <Logo />
-        <a
-          className="button outline"
-          href={withBase("/api/download/source")}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Download size={16} />
-          Download source code <ExternalLink size={14} />
-        </a>
       </div>
       <div className="welcome-grid">
         <section>
@@ -556,14 +537,7 @@ function Welcome({ setUser, notify }: any) {
       </div>
       <footer className="welcome-footer">
         <span>Capture. Connect. Share. Improve.</span>
-        <a
-          className="source-link"
-          href={withBase("/api/download/source")}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Download project source <Download size={11} />
-        </a>
+        <span>StartitUP</span>
       </footer>
     </div>
   );

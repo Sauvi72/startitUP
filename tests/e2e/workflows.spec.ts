@@ -24,11 +24,9 @@ test("source downloads are real ZIP attachments with complete project code", asy
     files.some((f) => f.includes("/data/") || f.includes("/node_modules/")),
   ).toBe(false);
   await page.goto("/");
-  const downloadPromise = page.waitForEvent("download");
-  await page.getByRole("link", { name: "Download source code" }).click();
-  const download = await downloadPromise;
-  expect(download.suggestedFilename()).toBe("startitup-source.zip");
-  expect(await download.failure()).toBeNull();
+  await expect(
+    page.getByRole("link", { name: /Download .*source/i }),
+  ).toHaveCount(0);
 });
 
 test("improvement studio turns measured friction into a link to the correct editor step", async ({
